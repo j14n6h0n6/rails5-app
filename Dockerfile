@@ -9,7 +9,9 @@ RUN apt-get update -qq && apt-get install -y --allow-unauthenticated \
     build-essential \
     libpq-dev \
     nodejs \
-    postgresql-client
+    postgresql-client \
+    chromium \
+    chromium-driver
 
 WORKDIR /app
 
