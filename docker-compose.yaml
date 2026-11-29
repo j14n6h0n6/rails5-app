@@ -10,11 +10,11 @@ services:
       - db-volume:/var/lib/postgresql/data
 
   web:
-    image: rails5-app-web:5.2.8
+    image: rails5-app-web:ruby2.7
     build:
       context: .
       tags:
-        - "rails5-app-web:5.2.8"
+        - "rails5-app-web:ruby2.7"
     container_name: rails5_web
     command: bash -c "rm -f tmp/pids/server.pid && bundle exec rails s -p 3000 -b '0.0.0.0'"
     volumes:

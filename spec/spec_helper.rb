@@ -18,7 +18,6 @@ require 'capybara/rspec'
 require 'selenium-webdriver'
 
 Selenium::WebDriver::Chrome::Service.driver_path = '/usr/bin/chromedriver' if File.exist?('/usr/bin/chromedriver')
-Selenium::WebDriver::Chrome.driver_path = '/usr/bin/chromedriver' if File.exist?('/usr/bin/chromedriver')
 
 Capybara.register_driver :custom_headless_chrome do |app|
   options = Selenium::WebDriver::Chrome::Options.new
@@ -29,12 +28,12 @@ Capybara.register_driver :custom_headless_chrome do |app|
   options.add_argument('--disable-dev-shm-usage')
   options.add_argument('--window-size=1400,1400')
 
-  Capybara::Selenium::Driver.new(
-    app,
-    browser: :chrome,
-    driver_path: '/usr/bin/chromedriver',
-    options: options
-  )
+  driver_args = { browser: :chrome, options: options }
+  if File.exist?('/usr/bin/chromedriver')
+    driver_args[:service] = Selenium::WebDriver::Service.chrome(path: '/usr/bin/chromedriver')
+  end
+
+  Capybara::Selenium::Driver.new(app, **driver_args)
 end
 
 RSpec.configure do |config|
