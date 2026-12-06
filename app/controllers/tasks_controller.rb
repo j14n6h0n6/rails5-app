@@ -2,7 +2,9 @@ class TasksController < ApplicationController
   before_action :set_task, only: [:show, :edit, :update, :destroy]
 
   def index
-    @tasks = current_user.tasks.recent
+    @q = current_user.tasks.ransack(params[:q])
+    @q.sorts = 'created_at desc' if @q.sorts.empty?
+    @tasks = @q.result(distinct: true)
   end
 
   def show
