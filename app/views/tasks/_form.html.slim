@@ -1,3 +1,7 @@
+- form_options = { model: task, local: true }
+- form_options[:url] = local_assigns[:url] if local_assigns[:url].present?
+- submit_label = local_assigns[:submit_label]
+
 - if task.errors.present?
   #error_explanation.alert.alert-danger.alert-dismissible.fade.show role="alert"
     strong 入力内容を確認してください
@@ -6,7 +10,7 @@
         li= message
     button.btn-close type="button" data-bs-dismiss="alert" aria-label="閉じる"
 
-= form_with model: task, local: true do |f|
+= form_with(**form_options) do |f|
   .mb-3
     = f.label :name, class: 'form-label'
     = f.text_field :name, class: "form-control#{' is-invalid' if task.errors[:name].present?}", id: 'task_name'
@@ -17,4 +21,4 @@
     = f.text_area :description, rows: 5, class: "form-control#{' is-invalid' if task.errors[:description].present?}", id: 'task_description'
     - if task.errors[:description].present?
       .invalid-feedback= task.errors[:description].join(', ')
-  = f.submit nil, class: 'btn btn-primary'
+  = f.submit submit_label, class: 'btn btn-primary'
