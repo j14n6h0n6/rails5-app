@@ -5,7 +5,7 @@ h1 タスクの詳細
 table.table.table-hover
   tbody
     tr
-      th scope="row"  = Task.human_attribute_name(:id)
+      th scope="row" = Task.human_attribute_name(:id)
       td = @task.id
     tr
       th scope="row" = Task.human_attribute_name(:name)
@@ -17,8 +17,11 @@ table.table.table-hover
       th scope="row" = Task.human_attribute_name(:created_at)
       td = @task.created_at
     tr
-      th scope="row"  = Task.human_attribute_name(:updated_at)
+      th scope="row" = Task.human_attribute_name(:updated_at)
       td = @task.updated_at
+    tr
+      th scope="row" = Task.human_attribute_name(:image)
+      td = image_tag @task.image, class: 'img-fluid' if @task.image.attached?
 
 = link_to '編集', edit_task_path, class: 'btn btn-outline-primary me-2'
 = link_to '削除', @task, method: :delete, data: { confirm: "タスク「#{@task.name}」を削除します。よろしいですか？" }, class: 'btn btn-outline-danger'

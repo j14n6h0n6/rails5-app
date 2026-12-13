@@ -21,4 +21,14 @@
     = f.text_area :description, rows: 5, class: "form-control#{' is-invalid' if task.errors[:description].present?}", id: 'task_description'
     - if task.errors[:description].present?
       .invalid-feedback= task.errors[:description].join(', ')
+  .mb-3
+    = f.label :image, class: 'form-label'
+    - if task.image.attached?
+      = f.hidden_field :image, value: task.image.signed_id
+      .mb-2
+        .small.text-body-secondary.mb-1 = "選択中: #{task.image.filename}"
+        = image_tag task.image, class: 'img-thumbnail', style: 'max-height: 200px;'
+    = f.file_field :image, class: "form-control#{' is-invalid' if task.errors[:image].present?}", id: 'task_image'
+    - if task.errors[:image].present?
+      .invalid-feedback= task.errors[:image].join(', ')
   = f.submit submit_label, class: 'btn btn-primary'
